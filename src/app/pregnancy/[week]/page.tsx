@@ -49,6 +49,22 @@ export default async function PregnancyWeekPage({ params }: PageProps) {
       <WeekHero week={data.week} trimester={data.trimester} />
       <WeekOverview size={data.size} dDay={data.dDay} />
 
+      <section className="mb-8 rounded-xl border border-neutral-200 bg-white p-4" aria-labelledby="when-to-call-maternity">
+        <h2 id="when-to-call-maternity" className="mb-2 text-lg font-bold text-ink">
+          주차별 안내와 지금 연락해야 할 상황
+        </h2>
+        <p className="mb-2 text-neutral-700">
+          이 페이지는 일반적인 발달과 준비 항목을 설명합니다. 개인별 검사 일정과 결과는 담당 산부인과에서 확인하세요.
+        </p>
+        <p className="mb-2 text-neutral-700">
+          태동을 느껴 오다가 평소보다 줄거나, 멈췄거나, 움직임 양상이 달라졌다면 다음 진료일이나 다음 날을 기다리지 말고 담당 산부인과나 분만실에 즉시 연락하세요. 태동을 일정 횟수까지 더 세거나 가정용 태아 심음 측정기로 괜찮은지 판단하지 마세요.
+        </p>
+        <p className="text-sm text-neutral-700">
+          출처: <a className="underline" href="https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/">NHS 태동 안내</a>
+          {" · "}<a className="underline" href="https://www.cdc.gov/hearher/maternal-warning-signs/index.html">미국 CDC 임신 중 경고 신호</a>
+        </p>
+      </section>
+
       <FetalDevelopment content={data.development} />
       <MotherChanges content={data.motherChanges} />
       <ConditionalBoxRenderer boxes={data.boxes} />
