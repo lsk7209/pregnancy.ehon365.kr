@@ -1,0 +1,26 @@
+name: Isolated lock repair
+on:
+  push:
+    branches: [dot/pregnancy-npm-lock-repair]
+permissions:
+  contents: read
+jobs:
+  lock-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Summarize deterministic package lock changes
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const before = JSON.parse(require('node:child_process').execFileSync('git', ['show','HEAD:package-lock.json']));
+          const after = JSON.parse(fs.readFileSync('package-lock.json'));
+          const changed = Object.keys({...before.packages,...after.packages}).filter(k => JSON.stringify(before.packages[k]) !== JSON.stringify(after.packages[k]));
+          console.log('PATCH:' + JSON.stringify(changed.map(k=>[k,after.packages[k]??null])));
+          NODE
